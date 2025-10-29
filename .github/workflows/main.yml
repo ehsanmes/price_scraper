@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ۱. دریافت کد از ریپازیتوری (ارتقا یافته به v4)
+      # ۱. دریافت کد از ریپازیتوری
       - name: Check out repository
-        uses: actions/checkout@v4  # <-- این خط به v4 آپدیت شد
+        uses: actions/checkout@v4
 
       # ۲. نصب پایتون
       - name: Set up Python
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.10'
 
-      # ۳. نصب مرورگر گوگل کروم (مهم برای سلنیوم)
+      # ۳. نصب مرورگر گوگل کروم
       - name: Install Google Chrome
         run: |
           sudo apt-get update
@@ -39,9 +39,9 @@ jobs:
       - name: Run scraper
         run: python alibaba_scraper.py 
 
-      # ۶. آپلود فایل نتایج (CSV) به عنوان آرتیفکت (ارتقا یافته به v4)
+      # ۶. آپلود فایل نتایج (CSV) به عنوان آرتیفکت
       - name: Upload results
-        uses: actions/upload-artifact@v4  # <-- این خط هم v4 است (محل خطای قبلی)
+        uses: actions/upload-artifact@v4
         with:
           name: alibaba-tour-prices
           path: alibaba_tour_prices.csv
